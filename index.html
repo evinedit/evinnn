@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Evin Paul — Video Editor & Digital Marketer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #f5f4f0; --text: #1a1a18; --muted: #8a8a82;
+      --accent: #c8b89a; --line: #dddbd5; --white: #ffffff;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 4rem; background: rgba(245,244,240,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 400; color: var(--text); text-decoration: none; }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a { font-size: 0.73rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    #hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 0 4rem; gap: 4rem; }
+    .hero-text { padding-top: 5rem; }
+    .hero-label { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.2rem; animation: fadeUp 0.8s 0.1s both; }
+    .hero-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.2rem, 5.5vw, 5.8rem); font-weight: 300; line-height: 1.05; animation: fadeUp 0.9s 0.25s both; }
+    .hero-name em { font-style: italic; color: var(--muted); }
+    .hero-tagline { margin-top: 1.6rem; font-size: 0.95rem; line-height: 1.75; color: var(--muted); max-width: 400px; animation: fadeUp 0.9s 0.4s both; }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.8rem; animation: fadeUp 0.9s 0.5s both; }
+    .chip { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.4rem 1rem; border: 1px solid var(--line); color: var(--muted); background: var(--white); }
+    .hero-cta { margin-top: 2.4rem; display: flex; gap: 1.2rem; align-items: center; animation: fadeUp 0.9s 0.6s both; }
+    .btn-primary { display: inline-block; padding: 0.85rem 2.2rem; background: var(--text); color: var(--white); font-size: 0.73rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background 0.2s, transform 0.2s; }
+    .btn-primary:hover { background: #333; transform: translateY(-2px); }
+    .btn-ghost { font-size: 0.73rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: color 0.2s; }
+    .btn-ghost:hover { color: var(--text); }
+
+    /* HERO VISUAL */
+    .hero-visual { display: flex; justify-content: center; align-items: center; padding-top: 5rem; animation: fadeIn 1.2s 0.4s both; }
+    .film-frame { position: relative; width: 300px; height: 420px; }
+    .film-frame-inner { width: 100%; height: 100%; background: linear-gradient(145deg, #e8e4dc, #d4cfc5); position: relative; overflow: hidden; }
+    .film-strip { position: absolute; left: 0; right: 0; height: 34px; background: var(--text); display: flex; align-items: center; padding: 0 6px; gap: 5px; }
+    .film-strip.top { top: 0; } .film-strip.bot { bottom: 0; }
+    .fhole { width: 14px; height: 18px; background: var(--bg); border-radius: 2px; flex-shrink: 0; }
+    .film-content { position: absolute; top: 34px; bottom: 34px; left: 0; right: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1.4rem; padding: 1.5rem; }
+    .play-ring { width: 60px; height: 60px; border: 1.5px solid var(--text); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.3s; }
+    .play-ring:hover { transform: scale(1.1); }
+    .play-ring svg { margin-left: 4px; }
+    .film-num { font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; font-weight: 300; text-align: center; line-height: 1; }
+    .film-num-lbl { font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-top: 0.2rem; text-align: center; }
+    .fcorner { position: absolute; width: 18px; height: 18px; border-color: var(--accent); border-style: solid; }
+    .fcorner.tl { top: 42px; left: 6px; border-width: 1.5px 0 0 1.5px; }
+    .fcorner.tr { top: 42px; right: 6px; border-width: 1.5px 1.5px 0 0; }
+    .fcorner.bl { bottom: 42px; left: 6px; border-width: 0 0 1.5px 1.5px; }
+    .fcorner.br { bottom: 42px; right: 6px; border-width: 0 1.5px 1.5px 0; }
+    .ftag { position: absolute; background: var(--white); border: 1px solid var(--line); padding: 0.5rem 0.9rem; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+    .ftag.r { bottom: -14px; right: -36px; } .ftag.l { top: 55px; left: -46px; }
+
+    /* SECTIONS */
+    section { padding: 6rem 4rem; }
+    .sec-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.7rem; }
+    .sec-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.9rem, 3vw, 3rem); font-weight: 300; line-height: 1.15; }
+    .divider { width: 44px; height: 1px; background: var(--accent); margin: 1.8rem 0; }
+
+    /* ABOUT */
+    #about { background: var(--white); display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-body { font-size: 0.95rem; line-height: 1.85; color: #555; }
+    .about-body p + p { margin-top: 1rem; }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .stat { border-top: 1px solid var(--line); padding-top: 1.1rem; }
+    .stat .n { font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; font-weight: 300; line-height: 1; }
+    .stat .t { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 0.3rem; }
+
+    /* WORK */
+    #work { background: var(--bg); }
+    .sec-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; }
+    .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .work-card { background: var(--white); border: 1px solid var(--line); overflow: hidden; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; }
+    .work-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(0,0,0,0.07); }
+    .wthumb { aspect-ratio: 16/9; position: relative; display: flex; align-items: center; justify-content: center; }
+    .wt1{background:linear-gradient(135deg,#d4cfc6,#b8b3a8)}.wt2{background:linear-gradient(135deg,#c8c4bc,#a8a49c)}.wt3{background:linear-gradient(135deg,#ddd9d0,#c4bfb5)}.wt4{background:linear-gradient(135deg,#ccc8be,#b0aca2)}.wt5{background:linear-gradient(135deg,#d8d4cc,#bcb8ae)}.wt6{background:linear-gradient(135deg,#c4c0b8,#aca8a0)}
+    .woverlay { position: absolute; inset: 0; background: rgba(26,26,24,0); display: flex; align-items: center; justify-content: center; transition: background 0.3s; }
+    .work-card:hover .woverlay { background: rgba(26,26,24,0.3); }
+    .wplay { width: 42px; height: 42px; border: 1.5px solid white; border-radius: 50%; display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(0.8); transition: opacity 0.3s, transform 0.3s; }
+    .work-card:hover .wplay { opacity: 1; transform: scale(1); }
+    .wtype { position: absolute; top: 9px; left: 9px; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; background: var(--white); color: var(--text); padding: 3px 7px; }
+    .winfo { padding: 1.1rem 1.3rem 1.4rem; }
+    .winfo h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 400; margin-bottom: 0.25rem; }
+    .winfo p { font-size: 0.72rem; color: var(--muted); }
+
+    /* REELS */
+    #reels { background: var(--white); }
+    .reels-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+    .reel-card { background: var(--bg); border: 1px solid var(--line); overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
+    .reel-card:hover { transform: translateY(-4px); box-shadow: 0 14px 36px rgba(0,0,0,0.07); }
+    .reel-thumb { aspect-ratio: 9/16; background: linear-gradient(160deg,#2a2a28,#1a1a18); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem; overflow: hidden; }
+    .reel-thumb::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(255,255,255,0.012) 3px,rgba(255,255,255,0.012) 4px); }
+    .reel-ig { width: 46px; height: 46px; border: 1.5px solid rgba(255,255,255,0.45); border-radius: 13px; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
+    .reel-ig svg { width: 24px; height: 24px; }
+    .reel-play { width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 1.5px solid rgba(255,255,255,0.35); display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; transition: background 0.2s; }
+    .reel-card:hover .reel-play { background: rgba(255,255,255,0.2); }
+    .reel-n { position: absolute; bottom: 10px; left: 12px; font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; font-weight: 300; color: rgba(255,255,255,0.35); z-index: 1; }
+    .reel-info { padding: 1rem 1.2rem 1.3rem; display: flex; justify-content: space-between; align-items: center; }
+    .reel-info-l h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 400; }
+    .reel-info-l p { font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 0.15rem; }
+    .reel-btn { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 1px; transition: color 0.2s; white-space: nowrap; }
+    .reel-btn:hover { color: var(--muted); }
+
+    /* SKILLS */
+    #skills { background: var(--text); color: var(--white); }
+    #skills .sec-title { color: var(--white); }
+    #skills .sec-label { color: var(--accent); }
+    #skills .divider { background: var(--accent); }
+    .skills-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; margin-top: 3rem; }
+    .tools-list { display: flex; flex-direction: column; gap: 1.2rem; }
+    .tool-item { display: flex; align-items: center; gap: 1.1rem; padding: 1.1rem 1.3rem; border: 1px solid rgba(255,255,255,0.08); transition: border-color 0.3s, background 0.3s; }
+    .tool-item:hover { border-color: var(--accent); background: rgba(200,184,154,0.05); }
+    .tool-icon { width: 38px; height: 38px; background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .tool-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--white); }
+    .tool-desc { font-size: 0.67rem; color: rgba(255,255,255,0.38); letter-spacing: 0.05em; margin-top: 0.12rem; }
+    .skills-right { display: flex; flex-direction: column; gap: 2rem; }
+    .sbar-top { display: flex; justify-content: space-between; margin-bottom: 0.55rem; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .sbar-top span:first-child { color: rgba(255,255,255,0.65); }
+    .sbar-top span:last-child { color: var(--accent); }
+    .sbar-track { height: 1.5px; background: rgba(255,255,255,0.1); position: relative; overflow: hidden; }
+    .sbar-fill { position: absolute; top: 0; left: 0; bottom: 0; background: var(--accent); width: 0; transition: width 1.3s cubic-bezier(0.4,0,0.2,1); }
+
+    /* CONTACT */
+    #contact { background: var(--bg); display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .contact-body { font-size: 0.95rem; line-height: 1.8; color: #555; max-width: 380px; margin-bottom: 2rem; }
+    .contact-links { display: flex; flex-direction: column; }
+    .clink { display: flex; flex-direction: column; padding: 0.9rem 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--text); transition: color 0.2s; }
+    .clink:hover { color: var(--muted); }
+    .clink-lbl { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
+    .clink-val { font-size: 0.9rem; }
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; padding-top: 0.5rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .ffield { display: flex; flex-direction: column; gap: 0.45rem; }
+    .ffield label { font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .ffield input, .ffield textarea { background: transparent; border: none; border-bottom: 1px solid var(--line); padding: 0.65rem 0; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; color: var(--text); outline: none; transition: border-color 0.2s; resize: none; }
+    .ffield input:focus, .ffield textarea:focus { border-color: var(--text); }
+    .ffield textarea { min-height: 90px; }
+
+    /* FOOTER */
+    footer { background: var(--text); color: rgba(255,255,255,0.35); padding: 1.8rem 4rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.68rem; letter-spacing: 0.1em; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      #hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; text-align: center; }
+      .hero-visual { display: none; }
+      .hero-tagline { margin: 1.4rem auto 0; }
+      .hero-chips { justify-content: center; }
+      .hero-cta { justify-content: center; }
+      section { padding: 4rem 1.5rem; }
+      #about, #contact { grid-template-columns: 1fr; gap: 3rem; }
+      .work-grid, .reels-grid { grid-template-columns: 1fr 1fr; }
+      .skills-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+    @media (max-width: 600px) {
+      .work-grid, .reels-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Evin Paul</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#reels">Reels</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <p class="hero-label">Video Editor &amp; Digital Marketer</p>
+    <h1 class="hero-name">Evin<br><em>Paul</em></h1>
+    <p class="hero-tagline">Crafting content that looks great and delivers real results — from cinematic edits to data-driven marketing strategies.</p>
+    <div class="hero-chips">
+      <span class="chip">Video Editing</span>
+      <span class="chip">Digital Marketing</span>
+      <span class="chip">Content Creation</span>
+      <span class="chip">SEO</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#work" class="btn-primary">View Work</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="film-frame">
+      <div class="film-frame-inner">
+        <div class="film-strip top">
+          <div class="fhole"></div><div class="fhole"></div><div class="fhole"></div>
+          <div class="fhole"></div><div class="fhole"></div><div class="fhole"></div>
+          <div class="fhole"></div><div class="fhole"></div>
+        </div>
+        <div class="fcorner tl"></div><div class="fcorner tr"></div>
+        <div class="fcorner bl"></div><div class="fcorner br"></div>
+        <div class="film-content">
+          <div class="play-ring">
+            <svg width="14" height="16" viewBox="0 0 14 16" fill="none">
+              <path d="M1 1l12 7-12 7V1z" fill="#1a1a18"/>
+            </svg>
+          </div>
+          <div>
+            <div class="film-num">50+</div>
+            <div class="film-num-lbl">Projects Edited</div>
+          </div>
+        </div>
+        <div class="film-strip bot">
+          <div class="fhole"></div><div class="fhole"></div><div class="fhole"></div>
+          <div class="fhole"></div><div class="fhole"></div><div class="fhole"></div>
+          <div class="fhole"></div><div class="fhole"></div>
+        </div>
+      </div>
+      <div class="ftag r">Cinematic • Vlog • Film</div>
+      <div class="ftag l">Available for Projects</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <p class="sec-label">About Me</p>
+    <h2 class="sec-title">Where creativity meets strategy</h2>
+    <div class="divider"></div>
+    <div class="about-body">
+      <p>I'm a freelance Video Editor and Digital Marketer passionate about creating content that not only looks great but also delivers results. With a strong eye for visual storytelling and a strategic approach to marketing, I help brands and individuals turn ideas into engaging, high-performing content.</p>
+      <p>From editing dynamic videos to crafting data-driven marketing strategies, I focus on boosting engagement, building brand presence, and driving conversions. My skill set includes video editing, content creation, social media marketing, SEO, and campaign optimization.</p>
+    </div>
+  </div>
+  <div class="stats-grid reveal">
+    <div class="stat"><div class="n">50+</div><div class="t">Projects Completed</div></div>
+    <div class="stat"><div class="n">3+</div><div class="t">Years Experience</div></div>
+    <div class="stat"><div class="n">5</div><div class="t">Core Skills</div></div>
+    <div class="stat"><div class="n">∞</div><div class="t">Creative Vision</div></div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="sec-header reveal">
+    <div>
+      <p class="sec-label">Selected Work</p>
+      <h2 class="sec-title">Recent Projects</h2>
+    </div>
+  </div>
+  <div class="work-grid">
+    <div class="work-card reveal">
+      <div class="wthumb wt1"><div class="wtype">YouTube</div><div class="woverlay"><div class="wplay"><svg width="11" height="13" viewBox="0 0 11 13" fill="none"><path d="M1 1l9 5.5-9 5.5V1z" fill="white"/></svg></div></div></div>
+      <div class="winfo"><h3>Travel Vlog Series</h3><p>YouTube • CapCut • Color Grade</p></div>
+    </div>
+    <div class="work-card reveal">
+      <div class="wthumb wt2"><div class="wtype">Cinematic</div><div class="woverlay"><div class="wplay"><svg width="11" height="13" viewBox="0 0 11 13" fill="none"><path d="M1 1l9 5.5-9 5.5V1z" fill="white"/></svg></div></div></div>
+      <div class="winfo"><h3>Short Film Edit</h3><p>Film • DaVinci Resolve</p></div>
+    </div>
+    <div class="work-card reveal">
+      <div class="wthumb wt3"><div class="wtype">Vlog</div><div class="woverlay"><div class="wplay"><svg width="11" height="13" viewBox="0 0 11 13" fill="none"><path d="M1 1l9 5.5-9 5.5V1z" fill="white"/></svg></div></div></div>
+      <div class="winfo"><h3>Lifestyle Content</h3><p>Vlog • After Effects</p></div>
+    </div>
+    <div class="work-card reveal">
+      <div class="wthumb wt4"><div class="wtype">Cinematic</div><div class="woverlay"><div class="wplay"><svg width="11" height="13" viewBox="0 0 11 13" fill="none"><path d="M1 1l9 5.5-9 5.5V1z" fill="white"/></svg></div></div></div>
+      <div class="winfo"><h3>Wedding Film</h3><p>Cinematic • DaVinci Resolve</p></div>
+    </div>
+    <div class="work-card reveal">
+      <div class="wthumb wt5"><div class="wtype">Marketing</div><div class="woverlay"><div class="wplay"><svg width="11" height="13" viewBox="0 0 11 13" fill="none"><path d="M1 1l9 5.5-9 5.5V1z" fill="white"/></svg></div></div></div>
+      <div class="winfo"><h3>Brand Campaign</h3><p>Social Media • CapCut</p></div>
+    </div>
+    <div class="work-card reveal">
+      <div class="wthumb wt6"><div class="wtype">Film</div><div class="woverlay"><div class="wplay"><svg width="11" height="13" viewBox="0 0 11 13" fill="none"><path d="M1 1l9 5.5-9 5.5V1z" fill="white"/></svg></div></div></div>
+      <div class="winfo"><h3>Documentary Cut</h3><p>Film • After Effects</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REELS -->
+<section id="reels">
+  <div class="reveal">
+    <p class="sec-label">Instagram Reels</p>
+    <h2 class="sec-title">Content I've Edited</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="reels-grid">
+    <div class="reel-card reveal">
+      <div class="reel-thumb">
+        <div class="reel-ig">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="white" stroke="none"/>
+          </svg>
+        </div>
+        <div class="reel-play">
+          <svg width="15" height="17" viewBox="0 0 15 17" fill="none"><path d="M1 1l13 7.5L1 16V1z" fill="white"/></svg>
+        </div>
+        <span class="reel-n">01</span>
+      </div>
+      <div class="reel-info">
+        <div class="reel-info-l"><h4>Reel — 01</h4><p>Instagram • Edited by Evin</p></div>
+        <a class="reel-btn" href="https://www.instagram.com/reel/DNYKmX3SSZH/" target="_blank" rel="noopener">
+          Watch <svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1 8L8 1M8 1H2.5M8 1V6.5" stroke="currentColor" stroke-width="1.2"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="reel-card reveal">
+      <div class="reel-thumb">
+        <div class="reel-ig">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="white" stroke="none"/>
+          </svg>
+        </div>
+        <div class="reel-play">
+          <svg width="15" height="17" viewBox="0 0 15 17" fill="none"><path d="M1 1l13 7.5L1 16V1z" fill="white"/></svg>
+        </div>
+        <span class="reel-n">02</span>
+      </div>
+      <div class="reel-info">
+        <div class="reel-info-l"><h4>Reel — 02</h4><p>Instagram • Edited by Evin</p></div>
+        <a class="reel-btn" href="https://www.instagram.com/reel/DT0JHiEElg7/" target="_blank" rel="noopener">
+          Watch <svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1 8L8 1M8 1H2.5M8 1V6.5" stroke="currentColor" stroke-width="1.2"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="reel-card reveal">
+      <div class="reel-thumb">
+        <div class="reel-ig">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="white" stroke="none"/>
+          </svg>
+        </div>
+        <div class="reel-play">
+          <svg width="15" height="17" viewBox="0 0 15 17" fill="none"><path d="M1 1l13 7.5L1 16V1z" fill="white"/></svg>
+        </div>
+        <span class="reel-n">03</span>
+      </div>
+      <div class="reel-info">
+        <div class="reel-info-l"><h4>Reel — 03</h4><p>Instagram • Edited by Evin</p></div>
+        <a class="reel-btn" href="https://www.instagram.com/reel/DRzdJlNkju3/" target="_blank" rel="noopener">
+          Watch <svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1 8L8 1M8 1H2.5M8 1V6.5" stroke="currentColor" stroke-width="1.2"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="sec-label reveal">Tools &amp; Skills</p>
+  <h2 class="sec-title reveal">Video &amp; Marketing expertise</h2>
+  <div class="divider reveal"></div>
+  <div class="skills-layout">
+    <div class="tools-list">
+      <div class="tool-item reveal"><div class="tool-icon">🎬</div><div><div class="tool-name">CapCut</div><div class="tool-desc">Mobile & desktop video editing</div></div></div>
+      <div class="tool-item reveal"><div class="tool-icon">🎞</div><div><div class="tool-name">DaVinci Resolve</div><div class="tool-desc">Professional color grading & film editing</div></div></div>
+      <div class="tool-item reveal"><div class="tool-icon">✨</div><div><div class="tool-name">After Effects</div><div class="tool-desc">Motion graphics & visual effects</div></div></div>
+      <div class="tool-item reveal"><div class="tool-icon">📱</div><div><div class="tool-name">Social Media Marketing</div><div class="tool-desc">Instagram, YouTube & content strategy</div></div></div>
+      <div class="tool-item reveal"><div class="tool-icon">📊</div><div><div class="tool-name">SEO & Analytics</div><div class="tool-desc">Data-driven campaigns & optimization</div></div></div>
+    </div>
+    <div class="skills-right">
+      <div class="reveal"><div class="sbar-top"><span>Video Editing</span><span>95%</span></div><div class="sbar-track"><div class="sbar-fill" data-width="95"></div></div></div>
+      <div class="reveal"><div class="sbar-top"><span>Color Grading</span><span>90%</span></div><div class="sbar-track"><div class="sbar-fill" data-width="90"></div></div></div>
+      <div class="reveal"><div class="sbar-top"><span>Motion Graphics</span><span>80%</span></div><div class="sbar-track"><div class="sbar-fill" data-width="80"></div></div></div>
+      <div class="reveal"><div class="sbar-top"><span>Social Media Marketing</span><span>88%</span></div><div class="sbar-track"><div class="sbar-fill" data-width="88"></div></div></div>
+      <div class="reveal"><div class="sbar-top"><span>SEO & Campaign Optimization</span><span>82%</span></div><div class="sbar-track"><div class="sbar-fill" data-width="82"></div></div></div>
+      <div class="reveal"><div class="sbar-top"><span>Content Strategy</span><span>85%</span></div><div class="sbar-track"><div class="sbar-fill" data-width="85"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <p class="sec-label">Get in Touch</p>
+    <h2 class="sec-title">Let's create something great together</h2>
+    <div class="divider"></div>
+    <p class="contact-body">Have a project in mind? Whether it's video editing, a marketing campaign, or both — I'd love to hear about it.</p>
+    <div class="contact-links">
+      <a href="mailto:evinpaul@email.com" class="clink"><span class="clink-lbl">Email</span><span class="clink-val">evinpaul@email.com</span></a>
+      <a href="https://www.instagram.com/" target="_blank" class="clink"><span class="clink-lbl">Instagram</span><span class="clink-val">@evinpaul</span></a>
+      <a href="#" class="clink"><span class="clink-lbl">YouTube</span><span class="clink-val">Evin Paul</span></a>
+    </div>
+  </div>
+  <div class="contact-form reveal">
+    <div class="form-row">
+      <div class="ffield"><label>Name</label><input type="text" placeholder="Your name"/></div>
+      <div class="ffield"><label>Email</label><input type="email" placeholder="your@email.com"/></div>
+    </div>
+    <div class="ffield"><label>Project Type</label><input type="text" placeholder="Video Editing, Marketing, Both..."/></div>
+    <div class="ffield"><label>Message</label><textarea placeholder="Tell me about your project..."></textarea></div>
+    <button class="btn-primary">Send Message</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Evin Paul. All rights reserved.</span>
+  <span>Video Editor · Digital Marketer</span>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 70);
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+
+  const skillsEl = document.getElementById('skills');
+  const barIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.querySelectorAll('.sbar-fill').forEach(f => { f.style.width = f.dataset.width + '%'; });
+      }
+    });
+  }, { threshold: 0.2 });
+  if (skillsEl) barIO.observe(skillsEl);
+</script>
+</body>
+</html>
